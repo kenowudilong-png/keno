@@ -1,0 +1,514 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="SURPERPOWER is a focused web experience for tracking your strengths, missions, and daily momentum."
+    />
+    <title>SURPERPOWER</title>
+    <style>
+:root {
+  color-scheme: light;
+  --ink: #17202a;
+  --muted: #607080;
+  --paper: #f7f4ec;
+  --surface: #ffffff;
+  --line: #d9dfd8;
+  --green: #1f7a5b;
+  --blue: #2667a8;
+  --coral: #d95f43;
+  --gold: #d5a327;
+  --shadow: 0 24px 70px rgba(37, 47, 61, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px clamp(18px, 4vw, 56px);
+  background: rgba(247, 244, 236, 0.86);
+  border-bottom: 1px solid rgba(23, 32, 42, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nav {
+  display: flex;
+  gap: clamp(12px, 3vw, 30px);
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.hero {
+  display: grid;
+  min-height: calc(100vh - 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 460px);
+  align-items: center;
+  gap: clamp(30px, 5vw, 76px);
+  padding: clamp(44px, 7vw, 100px) clamp(18px, 6vw, 86px) 42px;
+  background:
+    linear-gradient(120deg, rgba(31, 122, 91, 0.18), transparent 40%),
+    linear-gradient(300deg, rgba(217, 95, 67, 0.18), transparent 38%),
+    var(--paper);
+}
+
+.hero-content {
+  max-width: 780px;
+}
+
+.eyebrow,
+.label {
+  margin: 0 0 14px;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 18px;
+  font-size: clamp(4rem, 13vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 18px;
+  font-size: clamp(2rem, 5vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+h3 {
+  margin-bottom: 12px;
+  font-size: 1.35rem;
+}
+
+p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.hero-copy {
+  max-width: 620px;
+  font-size: clamp(1.08rem, 2vw, 1.32rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  padding: 0 20px;
+  font-weight: 800;
+}
+
+.button.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button.secondary {
+  background: transparent;
+}
+
+.hero-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.metric-card,
+.power-card,
+.dashboard article {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow);
+}
+
+.main-metric {
+  padding: 30px;
+}
+
+.main-metric span,
+.main-metric small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.main-metric strong {
+  display: block;
+  margin: 12px 0;
+  color: var(--blue);
+  font-size: clamp(5rem, 12vw, 8rem);
+  line-height: 0.86;
+}
+
+.orbital-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.orbital-grid span {
+  min-height: 92px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 800;
+}
+
+.orbital-grid span:nth-child(1) {
+  background: var(--green);
+}
+
+.orbital-grid span:nth-child(2) {
+  background: var(--blue);
+}
+
+.orbital-grid span:nth-child(3) {
+  background: var(--coral);
+}
+
+.orbital-grid span:nth-child(4) {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.section {
+  padding: clamp(54px, 8vw, 112px) clamp(18px, 6vw, 86px);
+}
+
+.section-heading {
+  max-width: 780px;
+  margin-bottom: 34px;
+}
+
+.power-grid,
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.power-card,
+.dashboard article {
+  padding: 26px;
+}
+
+.power-icon {
+  display: inline-grid;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 28px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 800;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.8fr);
+  gap: clamp(32px, 6vw, 86px);
+  background: #edf4ef;
+}
+
+.mission-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mission-list li {
+  border-left: 5px solid var(--green);
+  padding: 20px 22px;
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.mission-list span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.dashboard {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.dashboard p,
+.dashboard .eyebrow,
+.dashboard .label {
+  color: rgba(247, 244, 236, 0.72);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.status-pill {
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+}
+
+.dashboard article {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.dashboard strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px clamp(18px, 6vw, 86px);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .topbar,
+  .footer,
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero,
+  .split,
+  .power-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav {
+    font-size: 0.85rem;
+  }
+
+  .orbital-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="SURPERPOWER home">
+        <span class="brand-mark">S</span>
+        <span>SURPERPOWER</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#powers">Powers</a>
+        <a href="#missions">Missions</a>
+        <a href="#dashboard">Dashboard</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Personal command center</p>
+          <h1>SURPERPOWER</h1>
+          <p class="hero-copy">
+            Turn strengths into action. Map your abilities, choose the next
+            mission, and keep visible momentum every day.
+          </p>
+          <div class="hero-actions" aria-label="Main actions">
+            <a class="button primary" href="#dashboard">Open dashboard</a>
+            <a class="button secondary" href="#powers">Explore powers</a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Momentum snapshot">
+          <div class="metric-card main-metric">
+            <span>Power level</span>
+            <strong>87</strong>
+            <small>+12 this week</small>
+          </div>
+          <div class="orbital-grid">
+            <span>Focus</span>
+            <span>Build</span>
+            <span>Share</span>
+            <span>Recover</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="powers" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Core powers</p>
+          <h2>Track the abilities that move real work forward.</h2>
+        </div>
+        <div class="power-grid">
+          <article class="power-card">
+            <span class="power-icon">01</span>
+            <h3>Clarity</h3>
+            <p>Shape scattered ideas into a next action that can actually ship.</p>
+          </article>
+          <article class="power-card">
+            <span class="power-icon">02</span>
+            <h3>Momentum</h3>
+            <p>Keep the visible streak alive with small wins and honest review.</p>
+          </article>
+          <article class="power-card">
+            <span class="power-icon">03</span>
+            <h3>Range</h3>
+            <p>Switch between learning, building, and communicating without losing the thread.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="missions" class="section split">
+        <div>
+          <p class="eyebrow">Mission board</p>
+          <h2>Pick one priority. Give it a finish line.</h2>
+          <p>
+            SURPERPOWER keeps the system deliberately simple: decide the mission,
+            name the obstacle, commit the next move, then review the result.
+          </p>
+        </div>
+        <ol class="mission-list">
+          <li><span>Define</span> Choose the mission worth protecting today.</li>
+          <li><span>Act</span> Break it into a visible, finishable move.</li>
+          <li><span>Review</span> Capture what changed and what comes next.</li>
+        </ol>
+      </section>
+
+      <section id="dashboard" class="section dashboard">
+        <div class="dashboard-header">
+          <div>
+            <p class="eyebrow">Live dashboard</p>
+            <h2>Today's operating picture</h2>
+          </div>
+          <span class="status-pill">Ready</span>
+        </div>
+        <div class="dashboard-grid">
+          <article>
+            <span class="label">Mission</span>
+            <strong>Launch the first version</strong>
+            <p>Publish the project, gather feedback, and improve from reality.</p>
+          </article>
+          <article>
+            <span class="label">Next move</span>
+            <strong>Deploy to GitHub Pages</strong>
+            <p>Use the included workflow to publish every update from main.</p>
+          </article>
+          <article>
+            <span class="label">Signal</span>
+            <strong>Public and shareable</strong>
+            <p>A clean static site that loads quickly and works on mobile.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>SURPERPOWER</span>
+      <span>Built for GitHub Pages.</span>
+    </footer>
+  </body>
+</html>
+
